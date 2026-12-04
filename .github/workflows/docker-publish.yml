@@ -1,5 +1,4 @@
 
-
 name: Build and Push Docker Image
 
 on:
@@ -45,3 +44,21 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Notify EC2 to deploy
+        env:
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          PAYLOAD=$(printf '{"event":"deploy","ref":"%s"}' "$GITHUB_REF")
+          SIGNATURE=$(printf '%s' "$PAYLOAD" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | awk '{print $2}')
+
+          curl --fail --show-error --silent \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -H "X-GitHub-Event: deployment" \
+            -H "X-Hub-Signature-256: sha256=$SIGNATURE" \
+            --data-binary "$PAYLOAD" \
+            http://52.87.106.170:9000/webhook
+
+
+      
