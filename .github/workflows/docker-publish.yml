@@ -47,7 +47,7 @@ jobs:
 
       - name: Test EC2 connection
         run: |
-          curl -v --connect-timeout 15 http://52.87.106.170:9000/
+          curl -i -sS --connect-timeout 15 http://52.87.106.170:9000/
 
       - name: Notify EC2 to deploy
         env:
@@ -65,5 +65,3 @@ jobs:
             -H "X-Hub-Signature-256: sha256=$SIGNATURE" \
             --data-binary "$PAYLOAD" \
             http://52.87.106.170:9000/webhook
-
-      
