@@ -1,6 +1,9 @@
 # CEG3120 - Course Work
 Course work for CEG 3120 at Wright State University, Department of Computer Science and Engineering
 Objectives
+
+
+
 Script a refresh of a running container
 Use GitHub webhooks to keep production up to date
 Validate that a webhook payload came from a trusted sender
