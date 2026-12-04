@@ -56,7 +56,7 @@ jobs:
           PAYLOAD=$(printf '{"event":"deploy","ref":"%s"}' "$GITHUB_REF")
           SIGNATURE=$(printf '%s' "$PAYLOAD" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | awk '{print $2}')
 
-          curl --fail --show-error --silent \
+          curl -i -sS  \
             --connect-timeout 15 \
             --max-time 30 \
             -X POST \
