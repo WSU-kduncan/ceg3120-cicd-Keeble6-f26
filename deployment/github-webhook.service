@@ -1,0 +1,16 @@
+
+[Unit]
+Description=GitHub Webhook Listener
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/github-webhook
+ExecStart=/usr/bin/node /home/ubuntu/github-webhook/index.js
+Restart=always
+RestartSec=5
+EnvironmentFile=/home/ubuntu/github-webhook/.env
+
+[Install]
+WantedBy=multi-user.target
