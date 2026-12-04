@@ -44,24 +44,3 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-
-      - name: Test EC2 connection
-        run: |
-          curl -i -sS --connect-timeout 15 http://52.87.106.170:9000/
-
-      - name: Notify EC2 to deploy
-        env:
-          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
-        run: |
-          PAYLOAD=$(printf '{"event":"deploy","ref":"%s"}' "$GITHUB_REF")
-          SIGNATURE=$(printf '%s' "$PAYLOAD" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | awk '{print $2}')
-
-          curl -i -sS  \
-            --connect-timeout 15 \
-            --max-time 30 \
-            -X POST \
-            -H "Content-Type: application/json" \
-            -H "X-GitHub-Event: deployment" \
-            -H "X-Hub-Signature-256: sha256=$SIGNATURE" \
-            --data-binary "$PAYLOAD" \
-            http://52.87.106.170:9000/webhook
