@@ -129,21 +129,22 @@ Website After Refresh
 Part 2 Listen 
 
 
-How to install adnanh's webhook to the EC2 instance:Used node.js  
+How to install adnanh's webhook to the EC2 instance:
 
+![Webhook Hook Loaded](images/21-webhook-hook-loaded.png)
 
-How to verify successful installation: sudo systemctl status github-webhook.service
+How to verify successful installation: sudo systemctl status github-webhook.service![Webhook Invalid Signature Test](images/22-webhook-invalid-signature-test.png)
 
 Summary of the webhook definition file:I couldnt find it 
-
+![Container Unchanged After Invalid Request](images/23-container-unchanged-after-invalid-request.png)
 How to verify definition file was loaded by webhook:I counldent find it  
-
-How to verify webhook is receiving payloads that trigger it:got to github then settings then webhooks then recent deliveries
+![Container Unchanged After Invalid Request](images/23-container-unchanged-after-invalid-request.png)
+How to verify webhook is receiving payloads that trigger it:got to github then settings then webhooks then recent deliveries![Adnanh Webhook Service File](images/24-adnanh-webhook-service-file.png)
 
 how to monitor logs from running webhook:sudo journalctl -u github-webhook.service -f
-
+![Adnanh Webhook Service Enabled](images/25-adnanh-webhook-service-enabled.png)
 what to look for in docker process views:docker ps, checking image, container name, status, and port mapping.
-
+![Adnanh Webhook Service Running](images/26-adnanh-webhook-service-running.png)
 LINK to definition file in repository: I dont have one 
 
 Summary of webhook service file contents:deployment/github-webhook.service starts my listener 
@@ -156,7 +157,7 @@ LINK to service file in repository:
 https://github.com/WSU-kduncan/ceg3120-cicd-Keeble6-f26/blob/main/deployment/github-webhook.service
 
 
-
+![Adnanh Webhook Service Logs](images/27-adnanh-webhook-service-logs.png)
 
 
 
