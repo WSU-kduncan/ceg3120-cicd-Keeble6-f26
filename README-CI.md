@@ -231,3 +231,6 @@ and coploit
 
 
 Testing branch trigger behavior.
+
+
+resources: chat, w3schools
